@@ -2,19 +2,19 @@ import styles from './SearchBar.module.css';
 import toast, { Toaster } from 'react-hot-toast';
 
 interface SearchBarProps {
-  onSubmit: (moviename: string) => void;
+  onSubmit: (movieName: string) => void;
 }
 
 export default function SearchBar({ onSubmit }: SearchBarProps) {
   const handleSubmit = (formData: FormData) => {
-    const moviename = formData.get('query') as string;
+    const movieName = formData.get('query') as string;
 
-    if (moviename.trim() === '') {
+    if (movieName.trim() === '') {
       toast.error('Please enter your search query.');
       return;
     }
 
-    onSubmit(moviename);
+    onSubmit(movieName);
   };
 
   return (

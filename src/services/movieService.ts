@@ -11,7 +11,7 @@ export const fetchMovies = async (moviename: string): Promise<Movie[]> => {
   const config = {
     params: {
       query: moviename,
-      include_adult: true,
+      include_adult: false,
       language: 'en - US',
     },
     headers: {
