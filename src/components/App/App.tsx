@@ -42,14 +42,6 @@ export default function App() {
     setSelectedMovie(null);
   };
 
-  useEffect(() => {
-    if (selectedMovie) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'auto';
-    }
-  }, [selectedMovie]);
-
   return (
     <div className={css.App}>
       <SearchBar onSubmit={handleSearch} />

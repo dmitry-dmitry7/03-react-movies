@@ -3,7 +3,7 @@ import type { Movie } from '../types/movie';
 
 const myKey = import.meta.env.VITE_TMDB_TOKEN;
 
-interface ArticlesHttpResponse {
+interface MoviesHttpResponse {
   results: Movie[];
 }
 
@@ -12,14 +12,14 @@ export const fetchMovies = async (moviename: string): Promise<Movie[]> => {
     params: {
       query: moviename,
       include_adult: false,
-      language: 'en - US',
+      language: 'en-US',
     },
     headers: {
       Authorization: `Bearer ${myKey}`,
     },
   };
 
-  const response = await axios.get<ArticlesHttpResponse>(
+  const response = await axios.get<MoviesHttpResponse>(
     `https://api.themoviedb.org/3/search/movie`,
     config
   );
